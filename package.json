@@ -1,0 +1,26 @@
+{
+  "name": "piano",
+  "version": "1.0.0",
+  "description": "Play piano notes with your hands in front of your webcam while snow falls on screen. Hold a hand shape and the note keeps ringing. Change the shape and it moves to the next note. Record clips with Photo Booth–style effects and a beauty filter.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Snowfall --platform=darwin --arch=arm64 --out=out --overwrite --extend-info=extend-info.plist --icon=icons/snowfall.icns"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imsoniiyaa/piano.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/imsoniiyaa/piano/issues"
+  },
+  "homepage": "https://github.com/imsoniiyaa/piano#readme",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.6.1"
+  }
+}
