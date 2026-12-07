@@ -16,7 +16,7 @@ Record clips with Photo Booth–style effects and a beauty filter.
 - **Recording:** record video with the piano sound, then preview, save, or delete clips
 - **Effects:** Sepia, Black & White, Pop, X-Ray, Glow, Comic, plus hearts (Lovestruck) and birds (Dizzy) circling your head
 - **Beauty filter:** bigger eyes, slimmer V-line jaw, smoother skin
-- **Runs in the browser:** no install, no server, and the camera never leaves your computer
+- **Runs in the browser or as a Mac app:** no server, and the camera never leaves your computer
 
 ## Hand shapes
 
@@ -55,6 +55,36 @@ Open the live demo link above and allow camera access.
 3. Allow camera access, then **click once anywhere** to turn on sound. Browsers block audio until you interact with the page.
 
 Chrome is recommended.
+
+### Option 3: Mac app (Electron)
+Snowfall also runs as a desktop app with its own window and Dock icon.
+
+**Requirements:** [Node.js](https://nodejs.org) (LTS)
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Run it in development mode:
+   ```bash
+   npm start
+   ```
+   Allow camera access when macOS asks. Press `Cmd + R` to reload after editing files.
+3. Build `Snowfall.app`:
+   ```bash
+   npm run package
+   ```
+   The app is created at `out/Snowfall-darwin-arm64/Snowfall.app`. Drag it into your **Applications** folder.
+
+**First launch:** the app isn't signed with an Apple Developer ID, so macOS may block it. Right-click `Snowfall.app` and choose **Open**, or go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+**Intel Mac:** change `--arch=arm64` to `--arch=x64` in the `package` script in `package.json`.
+
+| File | Purpose |
+|------|---------|
+| `main.js` | Opens the app window and allows camera access |
+| `extend-info.plist` | Camera permission message required by macOS |
+| `icons/snowfall.icns` | App icon |
 
 ## Controls
 
@@ -114,7 +144,8 @@ Edit the variables in `:root` at the top of `style.css`.
 - [MediaPipe Tasks Vision](https://developers.google.com/mediapipe/solutions/vision/hand_landmarker) for hand and face landmarks
 - Web Audio API for the piano sound
 - Canvas, WebGL, and MediaRecorder for the camera, effects, beauty filter, and recording
-- Plain HTML, CSS, and JavaScript, with no build step
+- Plain HTML, CSS, and JavaScript, with no build step for the web version
+- [Electron](https://www.electronjs.org) and [Electron Packager](https://github.com/electron/packager) for the Mac app
 
 ## Privacy
 
