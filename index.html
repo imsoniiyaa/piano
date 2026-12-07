@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snowfall</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="window">
+      <!-- Title bar -->
+      <header class="titlebar">
+        <div class="lights"><span></span><span></span><span></span></div>
+        <div class="title">Snowfall</div>
+      </header>
+
+      <!-- Camera view -->
+      <main class="stage">
+        <div id="viewport" class="viewport">
+          <canvas id="scene"></canvas>
+          <div id="rec" class="rec">
+            <span class="rec-dot"></span><span id="recTime">0:00</span>
+          </div>
+          <div id="countdown" class="countdown"></div>
+          <div id="flash" class="flash"></div>
+          <!-- Effects picker (3 x 3 grid like Photo Booth) -->
+          <div id="effects" class="effects"></div>
+        </div>
+        <!-- Loading, errors, and the "click for sound" hint -->
+        <div id="status" class="status"></div>
+      </main>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button id="beautyBtn" class="tool-btn">Alien</button>
+        </div>
+        <button id="shutter" class="shutter" title="Record" aria-label="Record">
+          <span class="shutter-icon"></span>
+        </button>
+        <div class="toolbar-right">
+          <button id="effectsBtn" class="tool-btn">Effects</button>
+        </div>
+      </div>
+
+      <!-- Recordings -->
+      <footer class="strip">
+        <div id="clips" class="clips"></div>
+        <div id="stripHint" class="strip-hint">
+          Recordings show up here. Hover to preview, click to save.
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
